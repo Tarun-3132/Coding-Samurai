@@ -1,0 +1,271 @@
+/* 
+  ========================================
+  BASE STYLES 
+  ========================================
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    line-height: 1.6;
+    background-color: #fcfcfc;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 
+  ========================================
+  HEADER & NAVIGATION
+  ========================================
+*/
+.header {
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo h2 {
+    color: #6F4E37;
+    /* Coffee brown */
+    font-weight: 700;
+}
+
+.navigation ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.navigation a:hover {
+    color: #6F4E37;
+}
+
+/* 
+  ========================================
+  HERO SECTION (Takes up top part of screen)
+  ========================================
+*/
+.hero {
+    background-color: #Fdf6ef;
+    /* Light warm background */
+    padding: 80px 0;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    color: #2c1e16;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    background-color: #D2691E;
+    /* Chocolate */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #a0522d;
+    /* Darker brown */
+}
+
+/* Placeholder for an image */
+.hero-image-box {
+    flex: 1;
+}
+
+.placeholder-image {
+    width: 100%;
+    height: 350px;
+    background: linear-gradient(135deg, #c39b77, #8b5a2b);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    box-shadow: 0 10px 30px rgba(139, 90, 43, 0.2);
+    overflow: hidden;
+    /* Ensures the image doesn't break out of the rounded corners */
+}
+
+/* Ensure the image fits perfectly and retains aspect ratio */
+.placeholder-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 
+  ========================================
+  FEATURES SECTION 
+  ========================================
+*/
+.features-section {
+    padding: 80px 0;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: #2c1e16;
+    margin-bottom: 50px;
+}
+
+/* Features Grid */
+.features-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.feature-card {
+    flex: 1;
+    background-color: #f9f9f9;
+    padding: 40px 20px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    margin-bottom: 15px;
+    color: #6F4E37;
+}
+
+/* 
+  ========================================
+  FOOTER
+  ========================================
+*/
+.footer {
+    background-color: #2c1e16;
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 40px;
+}
+
+
+/* 
+  ========================================
+  MEDIA QUERIES (The magic of Responsiveness)
+  ========================================
+*/
+
+/* 1. TABLET VIEW (Screens smaller than 900px) */
+@media screen and (max-width: 900px) {
+
+    /* Make the hero stack instead of sitting side-by-side */
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 2.8rem;
+    }
+
+    /* Make the 3 columns wrap into 2 columns (or wrap naturally) */
+    .features-grid {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .feature-card {
+        /* Force cards to take up slightly less than half the screen */
+        flex: 0 0 45%;
+    }
+}
+
+/* 2. MOBILE VIEW (Screens smaller than 600px) */
+@media screen and (max-width: 600px) {
+
+    /* Stack the header properly if there's no room */
+    .header .container {
+        flex-direction: column;
+        justify-content: center;
+        gap: 15px;
+        height: auto;
+        padding: 20px;
+    }
+
+    /* Stack navigation buttons as a tight row */
+    .navigation ul {
+        gap: 15px;
+    }
+
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+
+    /* Make the grid turn into exactly 1 column on phones */
+    .features-grid {
+        flex-direction: column;
+    }
+
+    .feature-card {
+        flex: 1 1 100%;
+        /* Takes up 100% of the width */
+    }
+}
